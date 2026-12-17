@@ -1,0 +1,20 @@
+# 运行时依赖包体积大，默认不入库；仅保留目录结构与 README
+*
+!.gitignore
+!README.md
+!x86/
+!arm/
+!x86/**
+!arm/**
+x86/**
+!x86/README.md
+!x86/middleware/
+!x86/databases/
+!x86/middleware/README.md
+!x86/databases/README.md
+arm/**
+!arm/README.md
+!arm/middleware/
+!arm/databases/
+!arm/middleware/README.md
+!arm/databases/README.md
