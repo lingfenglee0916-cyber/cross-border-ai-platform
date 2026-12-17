@@ -81,6 +81,7 @@ def main() -> None:
             background-color: #ffffff;
             border-right: 1px solid #e4e7ed;
         }
+        /* 通用列表：向导步骤 / 审批列表等 */
         QListWidget {
             background-color: #ffffff;
             color: #303133;
@@ -90,7 +91,7 @@ def main() -> None:
             padding: 8px 0;
         }
         QListWidget::item {
-            padding: 14px 20px;
+            padding: 12px 16px;
             border: none;
             margin: 2px 8px;
             border-radius: 6px;
@@ -98,12 +99,45 @@ def main() -> None:
         }
         QListWidget::item:selected {
             background-color: #ecf5ff;
-            color: #3498db;
+            color: #409eff;
             font-weight: 600;
         }
-        QListWidget::item:hover {
+        QListWidget::item:hover:!selected {
             background-color: #f5f7fa;
             color: #303133;
+        }
+        /* 一级侧边栏导航：更清晰的间距 / 选中指示 / 悬停态 */
+        QListWidget#sidebarNav {
+            background-color: #ffffff;
+            color: #303133;
+            font-size: 14px;
+            border: none;
+            outline: none;
+            padding: 10px 0 12px 0;
+        }
+        QListWidget#sidebarNav::item {
+            padding: 11px 14px 11px 18px;
+            border: none;
+            border-left: 3px solid transparent;
+            margin: 3px 10px;
+            border-radius: 8px;
+            color: #606266;
+            min-height: 22px;
+        }
+        QListWidget#sidebarNav::item:hover:!selected {
+            background-color: #f5f7fa;
+            color: #303133;
+        }
+        QListWidget#sidebarNav::item:selected {
+            background-color: #ecf5ff;
+            color: #409eff;
+            font-weight: 600;
+            border-left: 3px solid #409eff;
+            padding-left: 18px;
+        }
+        QListWidget#sidebarNav::item:selected:hover {
+            background-color: #d9ecff;
+            color: #409eff;
         }
         QStackedWidget {
             background-color: #f5f7fa;

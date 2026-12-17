@@ -89,24 +89,31 @@ class MainWindow(QMainWindow):
         """构建侧边栏（白底浅灰文字，现代简约风格）。"""
         sidebar = QWidget()
         sidebar.setObjectName("sidebar")
-        sidebar.setFixedWidth(200)
+        sidebar.setFixedWidth(212)
         layout = QVBoxLayout(sidebar)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
 
         # 标题
         title = QLabel("AI 运营中台")
+        title.setObjectName("sidebarTitle")
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         title.setStyleSheet(
             "background-color: #ffffff; color: #303133; "
-            "font-size: 17px; font-weight: 700; padding: 22px 16px; "
+            "font-size: 16px; font-weight: 700; letter-spacing: 0.5px; "
+            "padding: 20px 16px 18px; "
             "border-bottom: 1px solid #ebeef5;"
         )
         layout.addWidget(title)
 
-        # 导航菜单
+        # 一级导航菜单（样式见 main.py 中 QListWidget#sidebarNav）
         self.nav = QListWidget()
+        self.nav.setObjectName("sidebarNav")
         self.nav.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.nav.setUniformItemSizes(True)
+        self.nav.setSpacing(0)
+        self.nav.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.nav.setVerticalScrollMode(QListWidget.ScrollMode.ScrollPerPixel)
         items = [
             "🚀  部署向导",
             "📋  系统配置",
@@ -119,6 +126,9 @@ class MainWindow(QMainWindow):
         ]
         for text in items:
             item = QListWidgetItem(text)
+            item.setTextAlignment(
+                Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft
+            )
             self.nav.addItem(item)
         self.nav.setCurrentRow(0)
         self.nav.currentRowChanged.connect(self._on_nav_changed)
@@ -128,7 +138,7 @@ class MainWindow(QMainWindow):
         self.status_label = QLabel("●  就绪")
         self.status_label.setStyleSheet(
             "background-color: #ffffff; color: #67c23a; "
-            "font-size: 12px; padding: 10px; "
+            "font-size: 12px; padding: 12px 10px; "
             "border-top: 1px solid #ebeef5;"
         )
         self.status_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
