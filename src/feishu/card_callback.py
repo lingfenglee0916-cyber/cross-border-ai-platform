@@ -44,9 +44,14 @@ logger = get_logger()
 
 app = FastAPI(
     title="飞书卡片回调服务",
-    description="接收并处理飞书卡片按钮点击回调",
+    description="接收并处理飞书卡片按钮点击回调；同时挂载系统数据字典 API",
     version="0.1.0",
 )
+
+# 系统配置 · 数据字典（供全系统 HTTP 调用）
+from src.system_dict.api import router as system_dict_router  # noqa: E402
+
+app.include_router(system_dict_router)
 
 
 @app.post("/callback")
@@ -618,7 +623,10 @@ async def root() -> dict[str, str]:
     return {
         "service": "飞书卡片回调服务",
         "version": "0.1.0",
-        "endpoints": "/callback (POST), /health (GET)",
+        "endpoints": (
+            "/callback (POST), /health (GET), "
+            "/api/dict (GET), /api/dict/{code} (GET)"
+        ),
     }
 
 
