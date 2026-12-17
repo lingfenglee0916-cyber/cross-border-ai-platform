@@ -19,10 +19,12 @@ from PySide6.QtWidgets import (
     QScrollArea,
     QSpinBox,
     QDoubleSpinBox,
+    QTabWidget,
     QVBoxLayout,
     QWidget,
 )
 
+from src.gui.pages.dict_page import DictPage
 from src.gui.services.env_service import read_env_config, write_env_config
 from src.gui.widgets.approver_search_dialog import ApproverSearchDialog
 
@@ -78,7 +80,24 @@ class ConfigPage(QWidget):
         self._load_config()
 
     def _init_ui(self) -> None:
-        """初始化 UI。"""
+        """初始化 UI：基础配置 + 数据字典两个 Tab。"""
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(0, 0, 0, 0)
+        outer.setSpacing(0)
+
+        tabs = QTabWidget()
+        tabs.setStyleSheet(
+            "QTabWidget::pane { border: none; }"
+            "QTabBar::tab { padding: 10px 18px; font-size: 13px; }"
+            "QTabBar::tab:selected { color: #3498db; font-weight: bold; }"
+        )
+        tabs.addTab(self._build_basic_config_tab(), "基础配置")
+        self.dict_page = DictPage()
+        tabs.addTab(self.dict_page, "数据字典")
+        outer.addWidget(tabs)
+
+    def _build_basic_config_tab(self) -> QWidget:
+        """原有 .env 表单，作为「基础配置」Tab。"""
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
         scroll.setStyleSheet("QScrollArea { border: none; background: transparent; }")
@@ -88,7 +107,6 @@ class ConfigPage(QWidget):
         layout.setContentsMargins(24, 24, 24, 24)
         layout.setSpacing(16)
 
-        # 标题
         title = QLabel("系统配置")
         title.setStyleSheet("font-size: 22px; font-weight: bold; color: #1a1a1a;")
         layout.addWidget(title)
@@ -97,32 +115,18 @@ class ConfigPage(QWidget):
             '按下方每个字段的说明填写，点"保存配置"后立即生效。'
             "所有配置自动写入 .env 文件，不用手动编辑。"
             "带 * 的字段必填，其他可选。"
+            "字典类枚举请到「数据字典」Tab 维护。"
         )
         hint.setStyleSheet("color: #7f8c8d; font-size: 13px;")
         hint.setWordWrap(True)
         layout.addWidget(hint)
 
-        # 飞书凭证组
-        cred_group = self._build_credentials_group()
-        layout.addWidget(cred_group)
+        layout.addWidget(self._build_credentials_group())
+        layout.addWidget(self._build_tables_group())
+        layout.addWidget(self._build_bot_group())
+        layout.addWidget(self._build_ai_group())
+        layout.addWidget(self._build_biz_group())
 
-        # 多维表格组
-        table_group = self._build_tables_group()
-        layout.addWidget(table_group)
-
-        # 机器人组
-        bot_group = self._build_bot_group()
-        layout.addWidget(bot_group)
-
-        # AI 模型配置组
-        ai_group = self._build_ai_group()
-        layout.addWidget(ai_group)
-
-        # 业务配置组
-        biz_group = self._build_biz_group()
-        layout.addWidget(biz_group)
-
-        # 保存按钮
         btn_layout = QHBoxLayout()
         btn_layout.addStretch()
         self.save_btn = QPushButton("💾 保存配置")
@@ -138,11 +142,8 @@ class ConfigPage(QWidget):
         layout.addLayout(btn_layout)
 
         layout.addStretch()
-
         scroll.setWidget(container)
-        outer = QVBoxLayout(self)
-        outer.setContentsMargins(0, 0, 0, 0)
-        outer.addWidget(scroll)
+        return scroll
 
     def _build_credentials_group(self) -> QGroupBox:
         """飞书凭证组。"""
